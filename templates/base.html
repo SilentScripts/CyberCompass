@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}CyberCompass{% endblock %} · CyberCompass</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
   <header class="site-header">
+
     <nav class="nav" aria-label="Main">
+
       <a class="brand" href="{{ url_for('index') }}">Cyber<span>Compass</span></a>
       <ul class="nav-links">
         {% if g.user %}
@@ -25,7 +29,9 @@
           <li><a class="button small" href="{{ url_for('register') }}">Sign up</a></li>
         {% endif %}
       </ul>
+
     </nav>
+
   </header>
 
   <main class="container">
@@ -48,4 +54,5 @@
 
   {% block scripts %}{% endblock %}
 </body>
+
 </html>

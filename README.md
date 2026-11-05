@@ -1,8 +1,6 @@
 # CyberCompass
 
-Pick a cybersecurity specialization, rate your skills in under two minutes, and see what you're
-missing plus the 3 best resources to learn next. Logged-in users can save results and manage them
-on a dashboard.
+Pick a cybersecurity specialization, rate your skills in under two minutes, and see what you're missing plus the 3 best resources to learn next. Logged-in users can save results and manage them on a dashboard.
 
 SOEN 287 (Web Programming) course project, Fall 2026.
 

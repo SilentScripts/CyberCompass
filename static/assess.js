@@ -1,5 +1,6 @@
 // Live "X of Y skills rated" counter on the rating form.
 // Runs after the page loads (the <script> tag uses `defer`).
+
 (function () {
   const form = document.getElementById("assess-form");
   const counter = document.getElementById("rated-count");

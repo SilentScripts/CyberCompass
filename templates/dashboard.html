@@ -2,11 +2,13 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
+<!-- Content for the dashboard page -->
 <div class="page-head">
   <h1>Your saved results</h1>
   <a class="button" href="{{ url_for('index') }}">New gap check</a>
 </div>
 
+<!-- Saved assessments list -->
 {% if assessments %}
   <ul class="saved-list">
     {% for a in assessments %}
@@ -14,22 +16,29 @@
       <li class="card saved-item">
         <div>
           <h2>{{ spec.name if spec else "Unknown specialization" }}</h2>
+
           <p class="muted">Updated {{ a.updated_at[:10] }}</p>
           {% if a.note %}<p class="note-preview">{{ a.note|truncate(120) }}</p>{% endif %}
+
         </div>
+
         <div class="actions">
           <a class="button small" href="{{ url_for('view_assessment', assessment_id=a.id) }}">View</a>
           <a class="button small secondary" href="{{ url_for('edit_assessment', assessment_id=a.id) }}">Edit</a>
+
           <form method="post" action="{{ url_for('delete_assessment', assessment_id=a.id) }}"
                 onsubmit="return confirm('Delete this saved result?');">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
             <button type="submit" class="button small danger">Delete</button>
           </form>
+
         </div>
       </li>
     {% endfor %}
   </ul>
 {% else %}
+  <!-- No results message -->
   <p class="card">
     No saved results yet. <a href="{{ url_for('index') }}">Run a gap check</a> and save it to
     track your progress over time.
