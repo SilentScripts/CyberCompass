@@ -1,0 +1,97 @@
+"""Gap logic: compare a learner's self-ratings to what a specialization needs.
+
+This file has no Flask in it on purpose. It is plain Python that takes data in
+and returns data out, so it can be unit-tested without starting a web server.
+"""
+
+# 0 = never touched it, 1 = comfortable, 2 = confident
+VALID_RATINGS = (0, 1, 2)
+MAX_RATING = 2
+TOP_N_RESOURCES = 3
+
+
+class RatingError(ValueError):
+    """Raised when ratings are missing or not one of 0, 1, 2."""
+
+
+def check_ratings(spec, ratings):
+    """Make sure there is exactly one valid rating for every skill in spec.
+
+    Raises RatingError with a message that is safe to show to the user.
+    """
+    if not isinstance(ratings, dict):
+        raise RatingError("Ratings must be a dictionary.")
+
+    for skill in spec["skills"]:
+        value = ratings.get(skill["id"])
+        if value is None:
+            raise RatingError(f'Please rate "{skill["name"]}".')
+        # bool is a subclass of int in Python (True == 1), so reject it explicitly.
+        if isinstance(value, bool) or not isinstance(value, int) or value not in VALID_RATINGS:
+            raise RatingError(f'Invalid rating for "{skill["name"]}".')
+
+    known_ids = {skill["id"] for skill in spec["skills"]}
+    for skill_id in ratings:
+        if skill_id not in known_ids:
+            raise RatingError("Ratings contain an unknown skill.")
+
+
+def parse_ratings(spec, form):
+    """Turn form fields like rating_linux="2" into {"linux": 2}.
+
+    `form` is anything with a .get() method (Flask's request.form or a dict).
+    Text from a browser is always a string, so we convert carefully: "2" is fine,
+    "abc", "3", "-1", "" and missing fields all raise RatingError.
+    """
+    ratings = {}
+    for skill in spec["skills"]:
+        raw = form.get(f"rating_{skill['id']}")
+        if raw is None or raw == "":
+            raise RatingError(f'Please rate "{skill["name"]}".')
+        try:
+            value = int(raw)
+        except (TypeError, ValueError):
+            raise RatingError(f'Invalid rating for "{skill["name"]}".')
+        ratings[skill["id"]] = value
+    check_ratings(spec, ratings)
+    return ratings
+
+
+def compute_gap(spec, ratings):
+    """Return what is solid, what is missing (biggest gap first), and the top resources.
+
+    gap = weight * (2 - rating)
+      - weight (1-5): how much this specialization cares about the skill
+      - (2 - rating): how far the learner is from "confident"
+    A confident learner (rating 2) has gap 0. A heavy skill never touched has the biggest gap.
+    """
+    check_ratings(spec, ratings)
+
+    solid = []
+    missing = []
+    gaps = {}  # skill id -> gap, used to score resources below
+    for skill in spec["skills"]:
+        rating = ratings[skill["id"]]
+        gap = skill["weight"] * (MAX_RATING - rating)
+        gaps[skill["id"]] = gap
+        if gap == 0:
+            solid.append(skill)
+        else:
+            missing.append({"skill": skill, "rating": rating, "gap": gap})
+
+    # sorted() is stable: skills with equal gaps keep their order from the JSON file.
+    missing = sorted(missing, key=lambda item: item["gap"], reverse=True)
+
+    # A resource is worth as much as the gaps it helps close.
+    scored = []
+    for resource in spec["resources"]:
+        score = sum(gaps.get(skill_id, 0) for skill_id in resource["closesSkills"])
+        if score > 0:
+            scored.append({"resource": resource, "score": score})
+    scored = sorted(scored, key=lambda item: item["score"], reverse=True)
+
+    return {
+        "solid": solid,
+        "missing": missing,
+        "resources": scored[:TOP_N_RESOURCES],
+    }
