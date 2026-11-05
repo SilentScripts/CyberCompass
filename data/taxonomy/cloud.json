@@ -1,0 +1,57 @@
+{
+  "id": "cloud",
+  "name": "Cloud Security",
+  "description": "Securing systems that run on AWS, Azure, or Google Cloud: who can access what (IAM), how resources are configured, and how to spot misconfigurations before they leak data.",
+  "skills": [
+    { "id": "cloud-basics", "name": "Cloud platform fundamentals (AWS or Azure)", "weight": 5 },
+    { "id": "iam", "name": "Identity and access management (IAM policies, roles)", "weight": 5 },
+    { "id": "networking", "name": "Networking basics (VPCs, subnets, firewalls)", "weight": 4 },
+    { "id": "linux", "name": "Linux command line", "weight": 3 },
+    { "id": "scripting", "name": "Scripting and infrastructure as code (Python, Terraform)", "weight": 3 },
+    { "id": "logging", "name": "Cloud logging and monitoring (CloudTrail, alerts)", "weight": 3 }
+  ],
+  "resources": [
+    {
+      "id": "flaws",
+      "title": "flAWS.cloud: hands-on AWS misconfiguration challenges",
+      "type": "Free practice",
+      "url": "http://flaws.cloud/",
+      "closesSkills": ["iam", "cloud-basics"]
+    },
+    {
+      "id": "aws-skillbuilder",
+      "title": "AWS Skill Builder (free Cloud Practitioner content)",
+      "type": "Free course",
+      "url": "https://skillbuilder.aws/",
+      "closesSkills": ["cloud-basics", "networking"]
+    },
+    {
+      "id": "aws-security-cert",
+      "title": "AWS Certified Security - Specialty",
+      "type": "Certification",
+      "url": "https://aws.amazon.com/certification/certified-security-specialty/",
+      "closesSkills": ["iam", "logging", "cloud-basics"]
+    },
+    {
+      "id": "terraform-tutorials",
+      "title": "HashiCorp Terraform tutorials",
+      "type": "Free course",
+      "url": "https://developer.hashicorp.com/terraform/tutorials",
+      "closesSkills": ["scripting", "cloud-basics"]
+    },
+    {
+      "id": "bandit",
+      "title": "OverTheWire: Bandit wargame",
+      "type": "Free practice",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "closesSkills": ["linux"]
+    },
+    {
+      "id": "logging-project",
+      "title": "Project: set up CloudTrail alerts for risky IAM changes in a free-tier account",
+      "type": "Project idea",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "closesSkills": ["logging", "iam"]
+    }
+  ]
+}
