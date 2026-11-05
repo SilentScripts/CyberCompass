@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Rate your skills{% endblock %}
+
+{# Used two ways: mode "new" (a fresh check) and mode "edit" (pre-filled from a saved record). #}
+{% block content %}
+<h1>{% if mode == "edit" %}Edit your result: {% endif %}{{ spec.name }}</h1>
+<p class="lead">
+  Rate yourself honestly on each skill. There are no wrong answers, only a more accurate gap.
+</p>
+
+{% if error %}
+  <p class="flash flash-error" role="alert">{{ error }}</p>
+{% endif %}
+
+<form id="assess-form" method="post"
+      action="{% if mode == 'edit' %}{{ url_for('edit_assessment', assessment_id=record.id) }}{% else %}{{ url_for('results') }}{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if mode == "new" %}
+    <input type="hidden" name="spec" value="{{ spec.id }}">
+  {% endif %}
+
+  <p id="rated-count" class="counter" aria-live="polite">0 of {{ spec.skills|length }} skills rated</p>
+
+  {% for skill in spec.skills %}
+    <fieldset class="skill card">
+      <legend>{{ skill.name }}</legend>
+      <div class="choices">
+        {% for value, label in rating_labels.items() %}
+          {% set input_id = "rating_" ~ skill.id ~ "_" ~ value %}
+          <div class="choice">
+            <input type="radio" id="{{ input_id }}" name="rating_{{ skill.id }}" value="{{ value }}"
+                   required {% if ratings.get(skill.id) == value %}checked{% endif %}>
+            <label for="{{ input_id }}">{{ label }}</label>
+          </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+  {% endfor %}
+
+  {% if mode == "edit" %}
+    <div class="field">
+      <label for="note">Note (optional, up to {{ note_max }} characters)</label>
+      <textarea id="note" name="note" rows="3" maxlength="{{ note_max }}">{{ note }}</textarea>
+    </div>
+  {% endif %}
+
+  <div class="actions">
+    <button type="submit" class="button">
+      {% if mode == "edit" %}Save changes{% else %}See my gaps{% endif %}
+    </button>
+    {% if mode == "edit" %}
+      <a class="button secondary" href="{{ url_for('view_assessment', assessment_id=record.id) }}">Cancel</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='assess.js') }}" defer></script>
+{% endblock %}

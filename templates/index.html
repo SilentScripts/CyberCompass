@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Find your path{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Know what to learn next in cybersecurity.</h1>
+  <p class="lead">
+    Pick a specialization, rate the skills it needs in under two minutes, and get a short,
+    ranked list of what you're missing plus the 3 best resources to close the gap.
+  </p>
+
+  <form class="card pick-form" method="get" action="{{ url_for('assess') }}">
+    <label for="spec">Which specialization are you aiming for?</label>
+    <div class="row">
+      <select id="spec" name="spec" required>
+        <option value="" disabled selected>Choose one…</option>
+        {% for spec in specs %}
+          <option value="{{ spec.id }}">{{ spec.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="button">Start</button>
+    </div>
+  </form>
+</section>
+
+<section aria-labelledby="specs-heading">
+  <h2 id="specs-heading">Specializations</h2>
+  <ul class="spec-grid">
+    {% for spec in specs %}
+      <li class="card">
+        <h3>{{ spec.name }}</h3>
+        <p>{{ spec.description }}</p>
+        <p class="muted">{{ spec.skills|length }} core skills</p>
+        <a class="button secondary" href="{{ url_for('assess', spec=spec.id) }}">Rate my skills</a>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

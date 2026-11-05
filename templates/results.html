@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Your gaps{% endblock %}
+
+{# Used two ways: a fresh result (saved is None) and viewing a saved result. #}
+{% block content %}
+<h1>Your {{ spec.name }} gap check</h1>
+{% if saved %}
+  <p class="muted">Saved {{ saved.created_at[:10] }}{% if saved.updated_at != saved.created_at %} · updated {{ saved.updated_at[:10] }}{% endif %}</p>
+  {% if note %}
+    {# Jinja autoescapes this: "<script>" shows as text, it never runs. #}
+    <blockquote class="note">{{ note }}</blockquote>
+  {% endif %}
+{% endif %}
+
+{% if error %}
+  <p class="flash flash-error" role="alert">{{ error }}</p>
+{% endif %}
+
+<section class="card" aria-labelledby="next-heading">
+  <h2 id="next-heading">Your top {{ result.resources|length }} resources</h2>
+  {% if result.resources %}
+    <ol class="resources">
+      {% for item in result.resources %}
+        <li>
+          <a href="{{ item.resource.url }}" target="_blank" rel="noopener noreferrer">{{ item.resource.title }}</a>
+          <span class="tag">{{ item.resource.type }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p>You're confident in every core skill. Time to go deeper or try a second specialization.</p>
+  {% endif %}
+</section>
+
+<div class="two-col">
+  <section class="card" aria-labelledby="missing-heading">
+    <h2 id="missing-heading">What's missing (biggest gap first)</h2>
+    {% if result.missing %}
+      <ol class="gap-list">
+        {% for item in result.missing %}
+          <li>
+            <span>{{ item.skill.name }}</span>
+            <span class="muted">You said: {{ rating_labels[item.rating] }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>Nothing. Nice work.</p>
+    {% endif %}
+  </section>
+
+  <section class="card" aria-labelledby="solid-heading">
+    <h2 id="solid-heading">Already solid</h2>
+    {% if result.solid %}
+      <ul class="solid-list">
+        {% for skill in result.solid %}
+          <li>{{ skill.name }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No skills at "confident" yet. That's normal when starting out.</p>
+    {% endif %}
+  </section>
+</div>
+
+{% if saved %}
+  <div class="actions">
+    <a class="button" href="{{ url_for('edit_assessment', assessment_id=saved.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete_assessment', assessment_id=saved.id) }}"
+          onsubmit="return confirm('Delete this saved result?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="button danger">Delete</button>
+    </form>
+    <a class="button secondary" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  </div>
+{% elif g.user %}
+  <form class="card" method="post" action="{{ url_for('create_assessment') }}">
+    <h2>Save this result</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="spec" value="{{ spec.id }}">
+    {% for skill_id, value in ratings.items() %}
+      <input type="hidden" name="rating_{{ skill_id }}" value="{{ value }}">
+    {% endfor %}
+    <div class="field">
+      <label for="note">Note (optional, up to {{ note_max }} characters)</label>
+      <textarea id="note" name="note" rows="3" maxlength="{{ note_max }}"
+                placeholder="e.g. Retake after finishing Bandit">{{ note }}</textarea>
+    </div>
+    <button type="submit" class="button">Save to dashboard</button>
+  </form>
+{% else %}
+  <p class="card">
+    Want to track your progress?
+    <a href="{{ url_for('register') }}">Create a free account</a> or
+    <a href="{{ url_for('login') }}">log in</a>, then run the check again to save it.
+  </p>
+{% endif %}
+{% endblock %}

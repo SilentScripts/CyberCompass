@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+
+{% block content %}
+<section class="auth card">
+  <h1>Create your account</h1>
+
+  {% if errors %}
+    <ul class="flash flash-error" role="alert">
+      {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('register') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{ email }}" maxlength="254"
+             autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="password">Password (at least 8 characters)</label>
+      <input type="password" id="password" name="password" minlength="8" maxlength="128"
+             autocomplete="new-password" required>
+    </div>
+    <div class="field">
+      <label for="confirm">Confirm password</label>
+      <input type="password" id="confirm" name="confirm" minlength="8" maxlength="128"
+             autocomplete="new-password" required>
+    </div>
+    <button type="submit" class="button">Sign up</button>
+  </form>
+  <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}
