@@ -3,7 +3,11 @@
 
 {% block content %}
 <section class="hero">
-  <h1>Know what to learn next in cybersecurity.</h1>
+  <div class="hero-top">
+    <img class="hero-logo" src="{{ url_for('static', filename='logo.png') }}" alt="CyberCompass logo"
+         width="112" height="112">
+    <h1>Know what to learn next in cybersecurity.</h1>
+  </div>
   <p class="lead">
     Pick a specialization, rate the skills it needs in under two minutes, and get a short,
     ranked list of what you're missing plus the 3 best resources to close the gap.

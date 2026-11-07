@@ -4,9 +4,9 @@ This file has no Flask in it on purpose. It is plain Python that takes data in
 and returns data out, so it can be unit-tested without starting a web server.
 """
 
-# 0 = never touched it, 1 = comfortable, 2 = confident
-VALID_RATINGS = (0, 1, 2)
-MAX_RATING = 2
+# 0 = never touched it, 1 = comfortable, 2 = confident, 3 = proficient
+VALID_RATINGS = (0, 1, 2, 3)
+MAX_RATING = 3
 TOP_N_RESOURCES = 3
 
 
@@ -60,10 +60,10 @@ def parse_ratings(spec, form):
 def compute_gap(spec, ratings):
     """Return what is solid, what is missing (biggest gap first), and the top resources.
 
-    gap = weight * (2 - rating)
+    gap = weight * (3 - rating)
       - weight (1-5): how much this specialization cares about the skill
-      - (2 - rating): how far the learner is from "confident"
-    A confident learner (rating 2) has gap 0. A heavy skill never touched has the biggest gap.
+      - (3 - rating): how far the learner is from "proficient"
+    A proficient learner (rating 3) has gap 0. A heavy skill never touched has the biggest gap.
     """
     check_ratings(spec, ratings)
 

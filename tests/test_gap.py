@@ -21,7 +21,7 @@ SPEC = {
 
 
 def test_all_confident_means_nothing_missing():
-    result = compute_gap(SPEC, {"a": 2, "b": 2, "c": 2})
+    result = compute_gap(SPEC, {"a": 3, "b": 3, "c": 3})
     assert result["missing"] == []
     assert [s["id"] for s in result["solid"]] == ["a", "b", "c"]
     assert result["resources"] == []  # no gaps, so nothing to recommend
@@ -30,8 +30,8 @@ def test_all_confident_means_nothing_missing():
 def test_all_zero_orders_missing_by_weight():
     result = compute_gap(SPEC, {"a": 0, "b": 0, "c": 0})
     assert [m["skill"]["id"] for m in result["missing"]] == ["b", "c", "a"]
-    # gap = weight * (2 - 0)
-    assert [m["gap"] for m in result["missing"]] == [10, 6, 2]
+    # gap = weight * (3 - 0)
+    assert [m["gap"] for m in result["missing"]] == [15, 9, 3]
 
 
 def test_gap_formula_with_partial_rating():
@@ -45,10 +45,10 @@ def test_top_three_resources_ranked_by_gaps_they_close():
     result = compute_gap(SPEC, {"a": 0, "b": 0, "c": 0})
     # scores: r3 = 10 + 6 = 16, r2 = 10, r4 = 6, r1 = 2
     assert [r["resource"]["id"] for r in result["resources"]] == ["r3", "r2", "r4"]
-    assert [r["score"] for r in result["resources"]] == [16, 10, 6]
+    assert [r["score"] for r in result["resources"]] == [24, 15, 9]
 
 
-@pytest.mark.parametrize("bad", [3, -1, "2", None, 1.5, True])
+@pytest.mark.parametrize("bad", [4, -1, "2", None, 1.5, True])
 def test_bad_rating_raises(bad):
     with pytest.raises(RatingError):
         compute_gap(SPEC, {"a": bad, "b": 0, "c": 0})

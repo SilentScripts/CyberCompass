@@ -69,7 +69,7 @@ PASSWORD_MIN = 8
 PASSWORD_MAX = 128
 NOTE_MAX = 500
 
-RATING_LABELS = {0: "Never touched it", 1: "Comfortable", 2: "Confident"}
+RATING_LABELS = {0: "Unfamiliar", 1: "Familiar", 2: "Confident", 3: "Proficient"}
 
 
 # ---------------------------------------------------------------------------
@@ -148,7 +148,7 @@ def lenient_ratings(spec, form):
     ratings = {}
     for skill in spec["skills"]:
         raw = form.get(f"rating_{skill['id']}")
-        if raw in ("0", "1", "2"):
+        if raw in ("0", "1", "2", "3"):
             ratings[skill["id"]] = int(raw)
     return ratings
 

@@ -46,5 +46,5 @@ def all_confident_form(spec_id="pentest"):
     from app import SPECS
     form = {"spec": spec_id}
     for skill in SPECS[spec_id]["skills"]:
-        form[f"rating_{skill['id']}"] = "2"
+        form[f"rating_{skill['id']}"] = "3"
     return form

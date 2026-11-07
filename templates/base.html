@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}CyberCompass{% endblock %} · CyberCompass</title>
+  <title>{% block title %} CyberCompass {% endblock %} · CyberCompass</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -13,7 +14,11 @@
 
     <nav class="nav" aria-label="Main">
 
-      <a class="brand" href="{{ url_for('index') }}">Cyber<span>Compass</span></a>
+      <a class="brand" href="{{ url_for('index') }}">
+        {# alt="" because the name is already written right next to the logo #}
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="" width="36" height="36">
+        <span class="brand-name">Cyber<span>Compass</span></span>
+      </a>
       <ul class="nav-links">
         {% if g.user %}
           <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
