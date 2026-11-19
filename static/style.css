@@ -294,13 +294,56 @@ ul.flash { padding-left: 2rem; }
 .flash-error { border-color: var(--danger); color: #fecaca; }
 .flash-success { border-color: var(--success); color: #bbf7d0; }
 
+/* ---- About page ---- */
+.page-intro { margin-bottom: 1.5rem; }
+.page-intro .lead { margin: 0 0 0.75rem; }
+
+/* Dropdowns: <details> opens/closes itself; this only styles it. */
+.concept-stack { display: grid; gap: 0.75rem; }
+.concept { margin-bottom: 0; padding: 0; }
+.concept summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;              /* hide the default triangle... */
+}
+.concept summary::-webkit-details-marker { display: none; }  /* ...in Safari too */
+.concept summary::after {        /* our own arrow on the right */
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  flex-shrink: 0;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);      /* points down when closed */
+  transition: transform 0.2s;
+}
+.concept[open] summary::after { transform: rotate(-135deg); }  /* points up when open */
+.concept summary:hover { background: var(--surface-2); border-radius: var(--radius); }
+.concept-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+.concept-title h2 { margin: 0; }
+.concept .concept-list { padding: 0 1.25rem 1.25rem; }
+.concept-list { margin: 0; }
+.concept-list dt { font-weight: 600; color: var(--accent); margin-top: 0.75rem; }
+.concept-list dd { margin: 0.15rem 0 0; }
+.about-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
 /* ---- Phone width ---- */
 @media (max-width: 600px) {
   h1, .hero h1 { font-size: 1.6rem; }
   .hero-top { gap: 1rem; }
   .hero-logo { width: 72px; height: 72px; }
   .row { flex-direction: column; }
-  .two-col { grid-template-columns: 1fr; }
-  .saved-item { flex-direction: column; align-items: flex-start; }
+  .two-col { grid-template-columns: 1fr; }  .saved-item { flex-direction: column; align-items: flex-start; }
   .choice { flex-basis: 100%; }
 }

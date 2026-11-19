@@ -27,6 +27,7 @@
         </li>
       {% endfor %}
     </ol>
+
   {% else %}
     <p>You're confident in every core skill. Time to go deeper or try a second specialization.</p>
   {% endif %}
@@ -44,6 +45,7 @@
           </li>
         {% endfor %}
       </ol>
+
     {% else %}
       <p>Nothing. Nice work.</p>
     {% endif %}
@@ -57,6 +59,7 @@
           <li>{{ skill.name }}</li>
         {% endfor %}
       </ul>
+      
     {% else %}
       <p class="muted">No skills at "confident" yet. That's normal when starting out.</p>
     {% endif %}
@@ -73,6 +76,7 @@
     </form>
     <a class="button secondary" href="{{ url_for('dashboard') }}">Back to dashboard</a>
   </div>
+
 {% elif g.user %}
   <form class="card" method="post" action="{{ url_for('create_assessment') }}">
     <h2>Save this result</h2>
@@ -88,6 +92,7 @@
     </div>
     <button type="submit" class="button">Save to dashboard</button>
   </form>
+
 {% else %}
   <p class="card">
     Want to track your progress?
@@ -95,4 +100,5 @@
     <a href="{{ url_for('login') }}">log in</a>, then run the check again to save it.
   </p>
 {% endif %}
+
 {% endblock %}

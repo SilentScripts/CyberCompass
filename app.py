@@ -211,6 +211,11 @@ def index():
     return render_template("index.html", specs=list(SPECS.values()))
 
 
+@app.get("/about")
+def about():
+    return render_template("about.html")
+
+
 @app.get("/assess")
 def assess():
     # GET because choosing a specialization doesn't change anything on the server.
@@ -293,18 +298,6 @@ def register():
     return redirect(url_for("dashboard"))
 
 
-# Used when the email doesn't exist, so a failed login takes about the same time
-# either way (otherwise response time would reveal which emails have accounts).
-_dummy_hash = None
-
-
-def _check_against_dummy(password):
-    global _dummy_hash
-    if _dummy_hash is None:
-        _dummy_hash = hash_password(secrets.token_hex(16))
-    check_password_hash(_dummy_hash, password)
-
-
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "GET":
@@ -320,8 +313,6 @@ def login():
         flash("Logged in.", "success")
         return redirect(url_for("dashboard"))
 
-    if user is None:
-        _check_against_dummy(password)
     # Same message for "no such email" and "wrong password".
     return render_template("login.html", email=email,
                            errors=["Incorrect email or password."]), 401

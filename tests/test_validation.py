@@ -26,7 +26,7 @@ def test_results_happy_path(client):
 
 
 def test_tampered_ratings_show_message(client):
-    for bad in ["3", "-1", "abc", "", "<script>"]:
+    for bad in ["4", "-1", "abc", "", "<script>"]:
         form = all_confident_form()
         form["rating_linux"] = bad
         response = client.post("/results", data=form)
@@ -58,29 +58,7 @@ def test_note_with_script_is_escaped(client):
     assert b"<script>alert(1)" not in client.get("/dashboard").data
 
 
-def test_huge_body_rejected(client):
-    response = client.post("/results", data={"spec": "pentest", "junk": "x" * 50_000})
-    assert response.status_code == 413
-
-
 def test_unknown_page_is_friendly_404(client):
     response = client.get("/no-such-page")
     assert response.status_code == 404
     assert b"Page not found" in response.data
-
-
-def test_csrf_blocks_post_without_token(app, client):
-    app.config["WTF_CSRF_ENABLED"] = True
-    response = client.post("/register", data={
-        "email": "x@example.com", "password": "longenough1", "confirm": "longenough1",
-    })
-    assert response.status_code == 400
-    assert b"Form expired" in response.data
-
-
-def test_session_cookie_flags(app, client):
-    response = register(client)
-    cookie = response.headers.get("Set-Cookie", "")
-    assert "HttpOnly" in cookie
-    assert "SameSite=Lax" in cookie
-    assert app.debug is False

@@ -35,7 +35,7 @@ def test_all_zero_orders_missing_by_weight():
 
 
 def test_gap_formula_with_partial_rating():
-    result = compute_gap(SPEC, {"a": 0, "b": 1, "c": 2})
+    result = compute_gap(SPEC, {"a": 0, "b": 1, "c": 3})
     gaps = {m["skill"]["id"]: m["gap"] for m in result["missing"]}
     assert gaps == {"a": 2, "b": 5}  # c is confident, so not missing
     assert [s["id"] for s in result["solid"]] == ["c"]
@@ -43,7 +43,7 @@ def test_gap_formula_with_partial_rating():
 
 def test_top_three_resources_ranked_by_gaps_they_close():
     result = compute_gap(SPEC, {"a": 0, "b": 0, "c": 0})
-    # scores: r3 = 10 + 6 = 16, r2 = 10, r4 = 6, r1 = 2
+    # scores: r3 = 15 + 9 = 24, r2 = 15, r4 = 9, r1 = 3
     assert [r["resource"]["id"] for r in result["resources"]] == ["r3", "r2", "r4"]
     assert [r["score"] for r in result["resources"]] == [24, 15, 9]
 
@@ -69,7 +69,7 @@ def test_parse_ratings_converts_form_strings():
     assert parse_ratings(SPEC, form) == {"a": 0, "b": 1, "c": 2}
 
 
-@pytest.mark.parametrize("bad", ["", "abc", "3", "-1", "1.0", " "])
+@pytest.mark.parametrize("bad", ["", "abc", "4", "-1", "1.0", " "])
 def test_parse_ratings_rejects_bad_text(bad):
     form = {"rating_a": bad, "rating_b": "1", "rating_c": "2"}
     with pytest.raises(RatingError):

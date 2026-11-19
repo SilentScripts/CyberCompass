@@ -4,7 +4,7 @@ This file has no Flask in it on purpose. It is plain Python that takes data in
 and returns data out, so it can be unit-tested without starting a web server.
 """
 
-# 0 = never touched it, 1 = comfortable, 2 = confident, 3 = proficient
+# 0 = Unfamiliar, 1 = Familiar, 2 = confident, 3 = proficient
 VALID_RATINGS = (0, 1, 2, 3)
 MAX_RATING = 3
 TOP_N_RESOURCES = 3
