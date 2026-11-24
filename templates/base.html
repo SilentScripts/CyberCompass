@@ -21,6 +21,7 @@
       
       <ul class="nav-links">
         <li><a href="{{ url_for('about') }}">About</a></li>
+
         {% if g.user %}
           <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
           <li class="nav-email">{{ g.user.email }}</li>
@@ -30,9 +31,11 @@
               <button type="submit" class="link-button">Log out</button>
             </form>
           </li>
+
         {% else %}
           <li><a href="{{ url_for('login') }}">Log in</a></li>
           <li><a class="button small" href="{{ url_for('register') }}">Sign up</a></li>
+
         {% endif %}
       </ul>
 

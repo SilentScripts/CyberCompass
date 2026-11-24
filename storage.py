@@ -1,14 +1,9 @@
 """Read and write lists of records in JSON files, safely.
 
-Two problems this solves:
-1. A crash halfway through writing would leave a half-written, broken file.
-   Fix: write to a temporary file first, then os.replace() it over the real one.
-   os.replace is atomic: other code sees either the old file or the new one, never half.
-2. Two requests at the same time could both read the list, both add a record,
-   and the second write would erase the first one's record.
-   Fix: a lock, so only one read-modify-write runs at a time.
-   (Limit: threading.Lock only works inside one process. That is fine for
-   `flask run`, which is a single process.)
+What this file does:
+  - read every record in a JSON file 
+  - read the records, change them, and save them back
+
 """
 
 import json
@@ -16,38 +11,47 @@ import os
 import tempfile
 import threading
 
-_lock = threading.Lock()
+_lock = threading.Lock()  # only one read-modify-write at a time
 
-
+#Custom exception for a corrupted data file
 class StorageError(Exception):
     """The data file exists but is not a valid JSON list."""
 
 
 def _read(path):
+    """Load the list from the file. Call this only while holding _lock."""
     if not os.path.exists(path):
-        return []
-    with open(path, "r", encoding="utf-8") as f:
+        return []  # no data saved yet
+
+    with open(path, "r", encoding = "utf-8") as f:
         try:
             data = json.load(f)
+            
         except json.JSONDecodeError as e:
             # Do NOT return [] here: the next save would overwrite (and wipe)
             # every record in the damaged file.
             raise StorageError(f"{path} is not valid JSON") from e
+
     if not isinstance(data, list):
         raise StorageError(f"{path} should contain a JSON list")
     return data
 
 
+# to save list to file without issue, must do it with _lock (so that actions do not get messed up)
 def _write(path, items):
+    """Save the list to the file safely. Call this only while holding _lock."""
     folder = os.path.dirname(path)
-    os.makedirs(folder, exist_ok=True)
+    os.makedirs(folder, exist_ok = True)
+
     # The temp file must be in the same folder so os.replace stays atomic.
-    fd, tmp_path = tempfile.mkstemp(dir=folder, suffix=".tmp")
+    fd, tmp_path = tempfile.mkstemp(dir = folder, suffix = ".tmp")
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(items, f, indent=2)
-        os.replace(tmp_path, path)
+        with os.fdopen(fd, "w", encoding = "utf-8") as f:
+            json.dump(items, f, indent = 2)
+        os.replace(tmp_path, path)  # swap the finished file in, in one step
+        
     except BaseException:
+        # Something went wrong: delete the temp file, then pass the error on.
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
         raise

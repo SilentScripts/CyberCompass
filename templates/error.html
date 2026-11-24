@@ -1,8 +1,10 @@
-<!-- Custom error page -->
+# Custom error page 
 
 {% extends "base.html" %}
 {% block title %} {{ title }} {% endblock %}
 
+
+<!-- title and message come from app.py error message methods -->
 {% block content %}
 <section class="card auth">
   <h1>{{ title }}</h1>

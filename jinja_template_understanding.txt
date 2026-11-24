@@ -1,0 +1,231 @@
+JINJA CHEAT SHEET (Flask's template language, NOT Django)
+Jinja runs on the SERVER: it builds the finished HTML, then sends it to the browser.
+The browser never sees any {{ }}, {% %} or {# #}.
+
+=======================================================
+PART A: THE THREE KINDS OF BRACKETS
+=======================================================
+
+1. [Syntax]:
+    {{ ... }}
+
+    [Meaning]:
+    To print a value of something.
+    The value is escaped automatically: if it contains <script>, it is shown as
+    plain text and never runs (this is the XSS protection).
+
+    [Example]:
+    {{ message }}       if message = 54, the page shows: 54
+    {{ spec.name }}     a field of a dict, same as spec["name"] in Python
+    {{ g.user.email }}  chains work too
+
+-------------------------------------------------------
+2. [Syntax]:
+    {% ... %}
+
+    [Meaning]:
+    Logic / instructions: if, for, block, set, extends... (prints nothing itself).
+    Most of them need a closing tag: endif, endfor, endblock, endwith.
+
+    [Example]:
+    {% if g.user %} ... {% else %} ... {% endif %}
+
+-------------------------------------------------------
+3. [Syntax]:
+    {# ... #}
+
+    [Meaning]:
+    A Jinja comment: never sent to the browser.
+    (An HTML comment <!-- ... --> IS sent: anyone can see it with "View Source".)
+
+    [Example]:
+    {# shown only to owners #}
+
+=======================================================
+PART B: TEMPLATE INHERITANCE (one layout, many pages)
+=======================================================
+
+4. Template Inheritance:
+
+    4.1
+    [Syntax]:
+    {% extends "file name" %}
+
+    [Meaning]:
+    Use another file as the layout (the "parent") for this page.
+    The parent has the shared parts (nav, logo, footer) and empty holes (blocks);
+    this page only fills in those holes.
+    Must be the FIRST line of the file.
+
+    [Example]:
+    {% extends "base.html" %} = this page gets the nav, logo and footer from
+    base.html and only supplies what goes inside its blocks.
+
+    - - - - - - - - - - - - - - - - - - - - - - - - - -
+    4.2
+    [Syntax]:
+    {% block name %} ... {% endblock %}
+
+    [Meaning]:
+    A named hole.
+      - In the PARENT (base.html): marks where page content goes.
+        Text inside it is a default, used only if the page doesn't fill it.
+      - In the CHILD (about.html, login.html...): the content that fills that hole.
+
+    [Example]:
+    base.html:   <title>{% block title %} CyberCompass {% endblock %} · CyberCompass</title>
+                 <main>{% block content %}{% endblock %}</main>
+
+    about.html:  {% block title %}About cybersecurity{% endblock %}
+                 {% block content %} <h1>About Cyber Compass</h1> ... {% endblock %}
+
+    Result: the tab says "About cybersecurity · CyberCompass" and the page
+    content appears inside <main>.
+
+    [Watch out]:
+    In a child page, anything OUTSIDE a block is thrown away (not shown).
+
+=======================================================
+PART C: LOGIC
+=======================================================
+
+5. [Syntax]:
+    {% if ... %} ... {% elif ... %} ... {% else %} ... {% endif %}
+
+    [Meaning]:
+    Same as Python's if / elif / else, but it needs {% endif %} at the end.
+    Can use: and, or, not, ==, !=, <, >, in
+
+    [Example]: (results.html)
+    {% if saved %}
+        edit / delete buttons
+    {% elif g.user %}
+        "Save this result" form
+    {% else %}
+        "Log in to save" link
+    {% endif %}
+
+-------------------------------------------------------
+6. [Syntax]:
+    {% for item in list %} ... {% endfor %}
+
+    [Meaning]:
+    Same as Python's for loop, but it needs {% endfor %} at the end.
+    Can unpack two values at once, like Python.
+    loop.index = the loop count, starting at 1 (loop.first / loop.last also exist).
+
+    [Example]:
+    {% for a in assessments %} <li>{{ a.note }}</li> {% endfor %}      (dashboard.html)
+    {% for category, message in messages %} ... {% endfor %}           (base.html)
+    {% for skill_id, value in ratings.items() %} ... {% endfor %}      (results.html)
+
+-------------------------------------------------------
+7. [Syntax]:
+    {% set name = value %}
+
+    [Meaning]:
+    Make a variable inside the template.
+
+    [Example]:
+    {% set spec = specs.get(a.spec_id) %}                       (dashboard.html)
+    {% set input_id = "rating_" ~ skill.id ~ "_" ~ value %}     (assess.html)
+
+-------------------------------------------------------
+8. [Syntax]:
+    {% with name = value %} ... {% endwith %}
+
+    [Meaning]:
+    Like set, but the variable only exists until {% endwith %}.
+
+    [Example]: (base.html)
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        ... show each flash message ...
+    {% endwith %}
+
+-------------------------------------------------------
+9. [Syntax]:
+    ~
+
+    [Meaning]:
+    Joins pieces into one string (like + for strings in Python, but it also
+    works with numbers).
+
+    [Example]:
+    "rating_" ~ "linux" ~ "_" ~ 2   gives   rating_linux_2
+
+=======================================================
+PART D: FILTERS (change a value before printing it)
+=======================================================
+
+10. [Syntax]:
+    {{ value|filter }}
+
+    [Meaning]:
+    The | sends the value through a filter, like calling a function on it.
+
+    [Example]:
+    {{ result.resources|length }}   number of items, like len()  (results.html)
+    {{ a.note|truncate(120) }}      cut to 120 characters + "..." (dashboard.html)
+    {{ name|upper }}                UPPERCASE
+    {{ name|default("none") }}      use "none" if name is missing
+
+    [Watch out]:
+    |safe turns OFF escaping. NEVER use it on text a user typed (notes, emails):
+    it would let them inject HTML/JavaScript (XSS).
+
+=======================================================
+PART E: FUNCTIONS YOU CAN CALL
+=======================================================
+
+11. [Syntax]:
+    {{ url_for('function_name') }}
+
+    [Meaning]:
+    Builds the URL of a route from its Python FUNCTION name, not the URL.
+    If the URL changes in app.py, every link still works.
+
+    [Example]:
+    <a href="{{ url_for('about') }}">About</a>                    gives /about
+    {{ url_for('view_assessment', assessment_id = a.id) }}        gives /assessments/a_3f9c...
+    {{ url_for('static', filename = 'style.css') }}               gives /static/style.css
+
+-------------------------------------------------------
+12. [Syntax]:
+    {{ csrf_token() }}
+
+    [Meaning]:
+    Prints a secret random token. Every POST form must include it, or Flask-WTF
+    rejects the form (the "Form expired" error page).
+    It stops other websites from submitting forms as the logged-in user (CSRF).
+
+    [Example]:
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+=======================================================
+PART F: WHERE DO THE VARIABLES COME FROM?
+=======================================================
+
+13. A template only knows variables it was given. Three sources:
+
+    13.1 render_template(...) in app.py
+        render_template("error.html", title = title, message = message)
+        gives error.html the variables title and message.
+
+    13.2 The context_processor in app.py (template_globals)
+        rating_labels and note_max are given to EVERY template.
+
+    13.3 Flask built-ins (available everywhere)
+        g (so g.user), request, session, url_for, get_flashed_messages,
+        and csrf_token() from Flask-WTF.
+
+=======================================================
+PART G: COMMON MISTAKES
+=======================================================
+
+14. - Forgetting the closing tag (endif / endfor / endblock): error page.
+    - Putting content outside a block in a child page: it disappears.
+    - Using a variable that wasn't passed in: {{ x }} prints nothing (no error),
+      but {{ x.name }} crashes the page, so check spelling.
+    - Editing a template while the server runs with debug off: restart the server
+      to see the change (templates are cached).
+    - Using |safe on user text: XSS hole.
