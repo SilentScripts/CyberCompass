@@ -44,7 +44,7 @@ def check_ratings(spec, ratings):
 
 
 def parse_ratings(spec, form):
-    """Turn form fields like rating_linux="2" into {"linux": 2}.
+    """Turn form fields like rating_linux = "2" into {"linux": 2}.
 
     `form` is anything with a .get() method (Flask's request.form or a dict).
     Text from a browser is always a string, so we convert carefully: "2" is fine,

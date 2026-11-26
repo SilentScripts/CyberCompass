@@ -1,0 +1,57 @@
+{
+  "id": "operations",
+  "name": "Operational Security (OPSEC)",
+  "description": "A process that identifies seemingly innocuous actions that could inadvertently reveal critical or sensitive data to a cyber criminal, then puts habits and controls in place so that information stays protected.",
+  "skills": [
+    { "id": "opsec-process", "name": "The OPSEC process (critical info, threats, vulnerabilities, risk, countermeasures)", "weight": 5 },
+    { "id": "osint", "name": "Open-source intelligence (OSINT): what attackers can find about you online", "weight": 5 },
+    { "id": "social-engineering", "name": "Social engineering and phishing awareness", "weight": 4 },
+    { "id": "data-handling", "name": "Data classification and handling (need-to-know, least privilege)", "weight": 4 },
+    { "id": "digital-footprint", "name": "Digital footprint and privacy (metadata, social media, device settings)", "weight": 3 },
+    { "id": "secure-comms", "name": "Secure communication tools (encryption, MFA, password managers)", "weight": 3 }
+  ],
+  "resources": [
+    {
+      "id": "eff-ssd",
+      "title": "EFF Surveillance Self-Defense",
+      "type": "Free guide",
+      "url": "https://ssd.eff.org/",
+      "closesSkills": ["secure-comms", "digital-footprint", "opsec-process"]
+    },
+    {
+      "id": "osint-framework",
+      "title": "OSINT Framework: a map of free OSINT tools",
+      "type": "Free tool",
+      "url": "https://osintframework.com/",
+      "closesSkills": ["osint", "digital-footprint"]
+    },
+    {
+      "id": "phishing-quiz",
+      "title": "Google Phishing Quiz",
+      "type": "Free practice",
+      "url": "https://phishingquiz.withgoogle.com/",
+      "closesSkills": ["social-engineering"]
+    },
+    {
+      "id": "security-plus",
+      "title": "CompTIA Security+ certification",
+      "type": "Certification",
+      "url": "https://www.comptia.org/certifications/security",
+      "closesSkills": ["data-handling", "social-engineering", "secure-comms"]
+    },
+    {
+      "id": "professor-messer",
+      "title": "Professor Messer: free CompTIA Security+ videos",
+      "type": "Free course",
+      "url": "https://www.professormesser.com/",
+      "closesSkills": ["data-handling", "social-engineering"]
+    },
+    {
+      "id": "opsec-audit",
+      "title": "Project: OSINT-audit your own online footprint and write an OPSEC plan",
+      "type": "Project idea",
+      "url": "https://ssd.eff.org/module/your-security-plan",
+      "closesSkills": ["opsec-process", "osint", "digital-footprint"]
+    }
+  ]
+}

@@ -95,7 +95,6 @@ RATING_LABELS = {0: "Unfamiliar", 1: "Familiar", 2: "Confident", 3: "Proficient"
 
 # --- Taxonomy: the curated specializations ---
 
-
 def load_specs():
     """Load every specialization file once, at startup. These files are ours (trusted)."""
     folder = os.path.join(BASE_DIR, "data", "taxonomy")

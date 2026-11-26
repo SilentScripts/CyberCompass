@@ -1,124 +1,138 @@
 {% extends "base.html" %}
-{% block title %}About cybersecurity{% endblock %}
+{% block title %}About Cyber Compass{% endblock %}
 
-{# A public page: four groups of cybersecurity concepts. Each group is a <details>
-   dropdown: the browser opens and closes it on click, no JavaScript needed. #}
+{# A public page: what Cyber Compass is, four groups of cybersecurity concepts, and who made it.
+   Each concept group is a <details> dropdown: the browser opens and closes it on click,
+   no JavaScript needed. #}
 {% block content %}
+
+<!-- Intro -->
 <section class="page-intro">
   <h1>About Cyber Compass</h1>
-
-  <h2>Welcome to Cyber Compass</h2>
   <p class="lead">
-    Cybersecurity is a large ecosystem that can be an overwhelming field to navigate, 
-    especially when you're just getting started. With so many career paths, specializations, 
-    and technical terms, knowing where to begin isn't always easy.
+    Cybersecurity is a large field that can be overwhelming to navigate, especially when you're
+    just getting started. With so many career paths, specializations, and technical terms,
+    knowing where to begin isn't always easy.
   </p>
   <p class="lead">
-    That's where Cyber Compass comes in. Our goal is to help you find direction, 
-    explore your interests, and discover a path that aligns with your goals in the field.
-  </p>
-
-
-  <h2>Cybersecurity at a glance</h2>
-  <p class="lead">
-    Cybersecurity is a big field with its own vocabulary. Here are four groups of terms you'll
-    see everywhere: the fields you can specialize in, the "hats" hackers wear, the teams
-    companies build, and the frameworks professionals follow.
-  </p>
-  <p class="lead">
-    Cyber Compass is here to help you find a better and more optimal path to your Cybersecurity
-    goals. Assess yourself in our self-assessment quiz page or tell us what your interest is and
-    we will help you find what you need to be a better candidate.
+    That's where Cyber Compass comes in. Our goal is to help you find direction, explore your
+    interests, and discover a path that fits your goals in the field.
   </p>
 </section>
 
-<div class="concept-stack">
-  <details class="card concept">
-    <summary>
-      <span class="concept-title">
-        <h2>Fields</h2>
-        <span class="muted">Areas of cybersecurity knowledge</span>
-      </span>
-    </summary>
-    <dl class="concept-list">
-      <dt>Network security</dt>
-      <dd>Protecting traffic and devices on a network with firewalls, segmentation, and intrusion detection.</dd>
-      <dt>Cloud security</dt>
-      <dd>Securing accounts, settings, and workloads on platforms like AWS, Azure, and Google Cloud.</dd>
-      <dt>Application security</dt>
-      <dd>Finding and fixing flaws in software, such as injection and broken access control.</dd>
-      <dt>Information security</dt>
-      <dd>Keeping data confidential, accurate, and available, wherever it is stored.</dd>
-      <dt>Operational security</dt>
-      <dd>The everyday processes and decisions for handling and protecting data.</dd>
-      <dt>Disaster recovery and business continuity</dt>
-      <dd>Restoring systems and keeping the business running after an incident.</dd>
-    </dl>
-  </details>
-
-  <details class="card concept">
-    <summary>
-      <span class="concept-title">
-        <h2>Hats</h2>
-        <span class="muted">The intent and ethics behind hacking</span>
-      </span>
-    </summary>
-    <dl class="concept-list">
-      <dt>White hat</dt>
-      <dd>Ethical hackers who test systems with permission so they can be fixed. Penetration testers are white hats.</dd>
-      <dt>Gray hat</dt>
-      <dd>Hackers who break in without permission but without malicious intent, for example to report a flaw they found.</dd>
-      <dt>Black hat</dt>
-      <dd>Criminal hackers who break in for personal gain or to cause harm.</dd>
-    </dl>
-  </details>
-
-  <details class="card concept">
-    <summary>
-      <span class="concept-title">
-        <h2>Teams</h2>
-        <span class="muted">Collaborative security functions</span>
-      </span>
-    </summary>
-    <dl class="concept-list">
-      <dt>Red team</dt>
-      <dd>Plays the attacker: simulates real attacks to find weaknesses before criminals do.</dd>
-      <dt>Blue team</dt>
-      <dd>Plays the defender: monitors systems, blocks attacks, and responds to incidents.</dd>
-      <dt>Purple team</dt>
-      <dd>Red and blue working together, so every weakness found turns into a better defense.</dd>
-    </dl>
-  </details>
-
-  <details class="card concept">
-    <summary>
-      <span class="concept-title">
-        <h2>Frameworks</h2>
-        <span class="muted">Standards and structured methodologies</span>
-      </span>
-    </summary>
-    <dl class="concept-list">
-      <dt>NIST Cybersecurity Framework</dt>
-      <dd>Organizes security work into six functions: Govern, Identify, Protect, Detect, Respond, Recover.</dd>
-      <dt>MITRE ATT&amp;CK</dt>
-      <dd>A catalog of real attacker tactics and techniques, used by both red and blue teams.</dd>
-      <dt>OWASP Top 10</dt>
-      <dd>The ten most critical security risks for web applications, updated every few years.</dd>
-      <dt>ISO/IEC 27001</dt>
-      <dd>An international standard for managing information security that organizations can be certified against.</dd>
-      <dt>CIS Controls</dt>
-      <dd>A prioritized checklist of practical safeguards, a common starting point for smaller teams.</dd>
-    </dl>
-  </details>
-</div>
-
-<section class="page-body">
-  <h2>What is Cyber Compass?</h2>
+<!-- What the site does -->
+<section aria-labelledby="what-heading">
+  <h2 id="what-heading">What is Cyber Compass?</h2>
   <p class="lead">
-    Cyber Compass acts as a guide
+    Cyber Compass is a guide that shows you which concepts you're missing for a job in the field.
+    Pick a specialization, rate your skills in a short quiz, and Cyber Compass points you to the
+    3 best resources to close your gaps, so your learning path stays clear and focused.
+  </p>
+  <p class="lead">
+    If you're already experienced, there will be optional extra resources to help you stand out
+    in the job market.
   </p>
 </section>
 
+<!-- Concept dropdowns -->
+<section aria-labelledby="glance-heading">
+  <h2 id="glance-heading">Cybersecurity at a glance</h2>
+  <p class="lead">
+    Cybersecurity has its own vocabulary. Here are four groups of terms you'll see everywhere:
+    the fields you can specialize in, the "hats" hackers wear, the teams companies build, and
+    the frameworks professionals follow.
+  </p>
+
+  <div class="concept-stack">
+    <details class="card concept">
+      <summary>
+        <span class="concept-title">
+          <h2>Fields</h2>
+          <span class="muted">Areas of cybersecurity knowledge</span>
+        </span>
+      </summary>
+      <dl class="concept-list">
+        <dt>Network security</dt>
+        <dd>Protecting traffic and devices on a network with firewalls, segmentation, and intrusion detection.</dd>
+        <dt>Cloud security</dt>
+        <dd>Securing accounts, settings, and workloads on platforms like AWS, Azure, and Google Cloud.</dd>
+        <dt>Application security</dt>
+        <dd>Finding and fixing flaws in software, such as injection and broken access control.</dd>
+        <dt>Information security</dt>
+        <dd>Keeping data confidential, accurate, and available, wherever it is stored.</dd>
+        <dt>Operational security</dt>
+        <dd>The everyday processes and decisions for handling and protecting data.</dd>
+        <dt>Disaster recovery and business continuity</dt>
+        <dd>Restoring systems and keeping the business running after an incident.</dd>
+      </dl>
+    </details>
+
+    <details class="card concept">
+      <summary>
+        <span class="concept-title">
+          <h2>Hats</h2>
+          <span class="muted">The intent and ethics behind hacking</span>
+        </span>
+      </summary>
+      <dl class="concept-list">
+        <dt>White hat</dt>
+        <dd>Ethical hackers who test systems with permission so they can be fixed. Penetration testers are white hats.</dd>
+        <dt>Gray hat</dt>
+        <dd>Hackers who break in without permission but without malicious intent, for example to report a flaw they found.</dd>
+        <dt>Black hat</dt>
+        <dd>Criminal hackers who break in for personal gain or to cause harm.</dd>
+      </dl>
+    </details>
+
+    <details class="card concept">
+      <summary>
+        <span class="concept-title">
+          <h2>Teams</h2>
+          <span class="muted">Collaborative security functions</span>
+        </span>
+      </summary>
+      <dl class="concept-list">
+        <dt>Red team</dt>
+        <dd>Plays the attacker: simulates real attacks to find weaknesses before criminals do.</dd>
+        <dt>Blue team</dt>
+        <dd>Plays the defender: monitors systems, blocks attacks, and responds to incidents.</dd>
+        <dt>Purple team</dt>
+        <dd>Red and blue working together, so every weakness found turns into a better defense.</dd>
+      </dl>
+    </details>
+
+    <details class="card concept">
+      <summary>
+        <span class="concept-title">
+          <h2>Frameworks</h2>
+          <span class="muted">Standards and structured methodologies</span>
+        </span>
+      </summary>
+      <dl class="concept-list">
+        <dt>NIST Cybersecurity Framework</dt>
+        <dd>Organizes security work into six functions: Govern, Identify, Protect, Detect, Respond, Recover.</dd>
+        <dt>MITRE ATT&amp;CK</dt>
+        <dd>A catalog of real attacker tactics and techniques, used by both red and blue teams.</dd>
+        <dt>OWASP Top 10</dt>
+        <dd>The ten most critical security risks for web applications, updated every few years.</dd>
+        <dt>ISO/IEC 27001</dt>
+        <dd>An international standard for managing information security that organizations can be certified against.</dd>
+        <dt>CIS Controls</dt>
+        <dd>A prioritized checklist of practical safeguards, a common starting point for smaller teams.</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<!-- Who made it -->
+<section class="about-section" aria-labelledby="people-heading">
+  <h2 id="people-heading">People behind it</h2>
+  <p class="lead">
+    Just a regular university student with goals of entering the field themselves.
+  </p>
+</section>
+
+<!-- Call to action -->
 <p class="card about-cta">
   Know which field interests you?
   <a class="button" href="{{ url_for('index') }}">Check your skill gaps</a>

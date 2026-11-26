@@ -1,0 +1,71 @@
+{
+  "id": "network",
+  "name": "Network Security",
+  "description": "Protecting the traffic and devices on a network: designing it so attackers can't move freely, filtering what gets in and out, and spotting suspicious activity in the packets.",
+  "skills": [
+    { "id": "networking", "name": "Networking fundamentals (TCP/IP, OSI model, subnetting)", "weight": 5 },
+    { "id": "firewalls", "name": "Firewalls and network segmentation (rules, VLANs, DMZ)", "weight": 5 },
+    { "id": "traffic-analysis", "name": "Packet and traffic analysis (Wireshark)", "weight": 4 },
+    { "id": "ids", "name": "Intrusion detection and prevention (Suricata, Snort)", "weight": 4 },
+    { "id": "secure-protocols", "name": "Secure protocols and VPNs (TLS, SSH, IPsec)", "weight": 3 },
+    { "id": "linux", "name": "Linux command line", "weight": 3 }
+  ],
+  "resources": [
+    {
+      "id": "professor-messer",
+      "title": "Professor Messer: free CompTIA Network+ and Security+ videos",
+      "type": "Free course",
+      "url": "https://www.professormesser.com/",
+      "closesSkills": ["networking", "secure-protocols", "firewalls"]
+    },
+    {
+      "id": "network-plus",
+      "title": "CompTIA Network+ certification",
+      "type": "Certification",
+      "url": "https://www.comptia.org/certifications/network",
+      "closesSkills": ["networking", "secure-protocols"]
+    },
+    {
+      "id": "netacad",
+      "title": "Cisco Networking Academy (free courses and Packet Tracer)",
+      "type": "Free course",
+      "url": "https://www.netacad.com/",
+      "closesSkills": ["networking", "firewalls"]
+    },
+    {
+      "id": "wireshark-docs",
+      "title": "Wireshark documentation and user guide",
+      "type": "Free guide",
+      "url": "https://www.wireshark.org/docs/",
+      "closesSkills": ["traffic-analysis"]
+    },
+    {
+      "id": "malware-traffic",
+      "title": "Malware-Traffic-Analysis.net: real packet capture exercises",
+      "type": "Free practice",
+      "url": "https://www.malware-traffic-analysis.net/",
+      "closesSkills": ["traffic-analysis", "ids"]
+    },
+    {
+      "id": "security-onion",
+      "title": "Security Onion: free network monitoring platform (docs)",
+      "type": "Free tool",
+      "url": "https://docs.securityonion.net/",
+      "closesSkills": ["ids", "traffic-analysis", "linux"]
+    },
+    {
+      "id": "pfsense-lab",
+      "title": "Project: build a home lab with a pfSense firewall and separate VLANs",
+      "type": "Project idea",
+      "url": "https://docs.netgate.com/pfsense/en/latest/",
+      "closesSkills": ["firewalls", "networking", "secure-protocols"]
+    },
+    {
+      "id": "bandit",
+      "title": "OverTheWire: Bandit wargame",
+      "type": "Free practice",
+      "url": "https://overthewire.org/wargames/bandit/",
+      "closesSkills": ["linux"]
+    }
+  ]
+}
