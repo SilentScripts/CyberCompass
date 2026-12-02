@@ -16,14 +16,15 @@ SOEN 287 (Web Programming) course project, Fall 2026.
 
 ## Features
 
-- **Public (no login):** choose a specialization (Penetration Testing, Cloud Security), rate each
-  skill as *Never touched it / Comfortable / Confident*, and get:
-  - skills that are already solid,
-  - missing skills ordered by priority (`gap = weight × (2 − rating)`),
+- **Public (no login):** choose a specialization (Penetration Testing, Cloud Security, Network Security, Operational Security), rate each
+  skill as *Unfamiliar / Familiar / Confident / Proficient*, and get:
+  - skills that are already solid (rated *Proficient*),
+  - missing skills ordered by priority (`gap = weight × (3 − rating)`),
   - the top 3 resources that close the biggest gaps.
 - **Accounts:** register, log in, log out. Passwords are hashed (PBKDF2-SHA256), never stored as text.
 - **Dashboard (logged in):** save a result with an optional note, then view, edit, and delete your
   own saved results (full CRUD). Users can only ever see their own records.
+- **About page:** what CyberCompass is, a quick overview of cybersecurity (fields, hats, teams, frameworks), and who built it.
 - **Live JavaScript feature:** an "X of Y skills rated" counter on the rating form.
 - **Security:** server-side validation of every form, CSRF tokens on every POST form, ownership check
   on every saved-result route (returns 404 to other users), autoescaped output (no XSS),

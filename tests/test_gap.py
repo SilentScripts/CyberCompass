@@ -20,7 +20,7 @@ SPEC = {
 }
 
 
-def test_all_confident_means_nothing_missing():
+def test_all_proficient_means_nothing_missing():
     result = compute_gap(SPEC, {"a": 3, "b": 3, "c": 3})
     assert result["missing"] == []
     assert [s["id"] for s in result["solid"]] == ["a", "b", "c"]
@@ -37,7 +37,7 @@ def test_all_zero_orders_missing_by_weight():
 def test_gap_formula_with_partial_rating():
     result = compute_gap(SPEC, {"a": 0, "b": 1, "c": 3})
     gaps = {m["skill"]["id"]: m["gap"] for m in result["missing"]}
-    assert gaps == {"a": 2, "b": 5}  # c is confident, so not missing
+    assert gaps == {"a": 3, "b": 10}  # c is proficient, so not missing
     assert [s["id"] for s in result["solid"]] == ["c"]
 
 
